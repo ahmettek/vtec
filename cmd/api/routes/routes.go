@@ -1,18 +1,19 @@
 package routes
 
 import (
+	"net/http"
+
 	"github.com/ahmettek/vtec/cmd/api/handlers"
-	gopi "github.com/ahmettek/vtec/pkg/api"
 	"github.com/ahmettek/vtec/pkg/vtec"
 )
 
-func AddRoutes(g*gopi.Gopi,v*vtec.Vtec)  {
+func AddRoutes(mux *http.ServeMux, v *vtec.Vtec) {
 
 	vhandlers := handlers.NewValuesHandler(*v)
 
-	g.GET("/api/values/:id",vhandlers.Get)
-	g.POST("/api/values",vhandlers.Set)
-	g.DELETE("/api/values",vhandlers.Flush)
+	mux.HandleFunc("GET /api/values/{id}", vhandlers.Get)
+	mux.HandleFunc("POST /api/values", vhandlers.Set)
+	mux.HandleFunc("DELETE /api/values", vhandlers.Flush)
 }
 
 
